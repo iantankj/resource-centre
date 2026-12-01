@@ -4,6 +4,12 @@
 
 from itertools import count
 
+MENU_MIN = 0
+MENU_MAX = 5
+TYPE_CAMERA = 1
+TYPE_LAPTOP = 2
+AVAILABLE = "Yes"
+LOANED = "No"
 
 c = [
     ["C001", "Nikon COOLPIX L32", "Yes", ""],
@@ -19,14 +25,14 @@ l = [
 def count_available(items):
     count = 0
     for item in items:
-        if item[2] == "Yes":
+        if item[2] == AVAILABLE:
             count = count + 1
     return count
 
 def menu():
     x = -1
     # valid choices are 0 to 4 (0 = Quit)
-    while not 0 <= x <= 5:
+    while not MENU_MIN <= x <= MENU_MAX:
         print("\n==============================================")
         print("RESOURCE CENTRE SYSTEM:")
         print("1. Add item")
@@ -54,12 +60,12 @@ def go():
             print("1. Digital Camera")
             print("2. Laptop")
             t = int(input("Enter option to select item type >"))
-            if t == 1:
+            if t == TYPE_CAMERA:
                 tag = input("Enter asset tag >")
                 desc = input("Enter description >")
                 c.append([tag, desc, "Yes", ""])
                 print("Digital camera added.")
-            elif t == 2:
+            elif t == TYPE_LAPTOP:
                 tag = input("Enter asset tag >")
                 desc = input("Enter description >")
                 l.append([tag, desc, "Yes", ""])
@@ -97,7 +103,7 @@ def go():
                 for i in c:
                     if i[0] == tag:
                         if i[2] == "Yes":
-                            i[2] = "No"
+                            i[2] = LOANED
                             i[3] = d
                             print("Camera", tag, "loaned out.")
             elif t == 2:
